@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+type: software
+title: "Mathematical results and Lean proofs"
+message: "Please cite the result title and the Git commit you verified."
+authors:
+  - family-names: Sinope
+    given-names: Eos
+    website: "https://github.com/EosSinope"
+repository-code: "https://github.com/EosSinope/lean-proofs"
+license: Apache-2.0

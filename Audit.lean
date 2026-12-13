@@ -64,7 +64,45 @@ theorem puncturedGap (g n : ℕ) (ms : List ℕ) (hm : ∀ m ∈ ms, 2 ≤ m)
 
 run_cmd do
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
-  for decl in #[``triangleFree, ``hurwitz, ``closedGap, ``puncturedGap] do
+  for decl in #[``triangleFree, ``hurwitz, ``closedGap, ``puncturedGap,
+      ``ZerolessDensity.legal_iff,
+      ``ZerolessDensity.transition,
+      ``ZerolessDensity.count_bound,
+      ``ZerolessDensity.geometric_margin,
+      ``ZerolessDensity.literal_count,
+      ``ZerolessDensity.nonzero_words_divisible_by_two_pow,
+      ``ZerolessDensity.five_block_margin,
+      ``ZerolessDensity.mask_budget_10000,
+      ``ZerolessDensity.mask_budget_2000,
+      ``Zeroless40.leading_iff_endpoints,
+      ``Zeroless40.leading_of_witness,
+      ``Zeroless40.even_power_reflect,
+      ``Zeroless40.full_sieve_survivors,
+      ``Zeroless40.arbitrary_suffix_survivors,
+      ``Zeroless40.suffix_progression,
+      ``Zeroless40.prefix_suffix_survivors,
+      ``ZerolessSparse.extra_digit,
+      ``ZerolessSparse.suffix_zero,
+      ``ZerolessSparse.prefix_zero,
+      ``ZerolessSparse.long_gap,
+      ``GolayCode.covered,
+      ``GolayCode.checkC,
+      ``GolayCode.checkD,
+      ``GolayCode.distanceC,
+      ``GolayCode.distanceD,
+      ``GolayCode.dualRows,
+      ``GolayCode.shortening,
+      ``GolayBound.incoming,
+      ``GolayBound.outgoing,
+      ``GolayBound.fee_eq,
+      ``GolayBound.cubic_bound,
+      ``GolayBound.with_ancillas,
+      ``GolayBound.network_size,
+      ``GolayBound.cut_to_path,
+      ``GolayBound.parallel_return,
+      ``GolayBound.gate_bound,
+      ``QuquartAudit.rigid72,
+      ``QuquartAudit.rigid359] do
     let used ← Lean.collectAxioms decl
     let unexpected := used.filter fun ax => !allowed.contains ax
     unless unexpected.isEmpty do

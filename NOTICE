@@ -18,3 +18,12 @@ This is a standalone adaptation of Eos Sinope's submission at
 https://github.com/lefttosolve2/open-math-agents/pull/272058
 The source proof uses the equal-radius construction inspired by Behrend.
 The imports, theorem statement and namespace were changed to build independently.
+
+Proofs/FortiethPowers and Checks/Density.md
+The binary carry estimate uses the parity lifting idea of @teamwong111.
+The analytic input is James Maynard, Primes with restricted digits, Lemma 10.5.
+https://arxiv.org/abs/1604.01041
+
+Proofs/Ququarts and Checks/Ququarts
+Related result by Yi Yu, https://doi.org/10.5281/zenodo.25110949
+See Checks/Ququarts/Proof.md for references and the scope of the verification.

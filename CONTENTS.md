@@ -1,0 +1,56 @@
+# Contents
+
+The numbers are stable identifiers. [Verification instructions](README.md#verification) cover all Lean modules in this repository. Computations and companion projects have separate commands below.
+
+## Extremal combinatorics
+
+### [Minimum rank of triangle-free matrices](Proofs/TriangleFree/README.md)
+
+| No. | Result | Verification |
+| --- | --- | --- |
+| 11 | A counterexample to the real triangle-free matrix bound | [Lean](Proofs/TriangleFree/Counterexample.lean) · [Submission](https://github.com/lefttosolve2/open-math-agents/pull/272058) |
+| 12 | Sharp asymptotic rank exponent for the signed and real problems | [Companion Lean project at a fixed commit](https://github.com/EosSinope/triangle-free-rank/tree/10b8fad08ce80c81a5d16280b6371b08790ca40d) · [Verification run](https://github.com/EosSinope/triangle-free-rank/actions/runs/49086084422) |
+
+Item 11 is the complete counterexample. To replay item 12, clone the companion project, check out the linked commit and run `bash verify.sh` there.
+
+## Geometry
+
+### [Sharp Hurwitz bounds from Riemann–Hurwitz](Proofs/Hurwitz/README.md)
+
+| No. | Result | Verification |
+| --- | --- | --- |
+| 13 | Hurwitz bounds, numerical equality examples, exceptional signatures and cancellation of puncture orbits, assuming the Riemann–Hurwitz identity | [Lean](Proofs/Hurwitz/Bounds.lean) · [Exact specification](Audit.lean) |
+
+Item 13 covers the complete numerical statement. Geometric realization is outside the assumptions.
+
+## Number theory
+
+### Decimal zeros in fortieth powers
+
+The [underlying question](https://oeis.org/A103662) asks about powers with no decimal zero. These results restrict possible counterexamples and explain the limits of testing only a few digits. The unrestricted fortieth-power conjecture remains outside the proofs here.
+
+| No. | What was established | Evidence |
+| --- | --- | --- |
+| 1 | For arbitrarily large bases $2m$ with $m$ coprime to ten, any fixed number of final digits of $(2m)^{40}$ can be zero-free. | [Lean, arbitrary_suffix_survivors](Proofs/FortiethPowers/PrefixSuffix.lean) |
+| 2 | This is still possible when a fixed number of initial digits must all be nines. | [Lean, prefix_suffix_survivors](Proofs/FortiethPowers/PrefixSuffix.lean) |
+| 3 | The bases $10^{k+151}-5538$ pass the leading interval and 40-digit suffix tests despite a block of at least $k+1$ zeros in the power. | [Lean, full_sieve_survivors](Proofs/FortiethPowers/Interval.lean) |
+| 4 | Every base greater than one with at most five nonzero decimal digits has a zero in its fortieth power. | [Integer enumeration](Checks/Sparse.md), positive mode |
+| 5 | In a base $a\,10^{w+g}+x$ with $0<a<10^h$, $0\le x<10^w$ and $w>0$, either $g\ge39w$ or $g\ge39h+3$ forces a zero. | [Lean, long_gap](Proofs/FortiethPowers/Sparse.lean) |
+| 6 | The zero also occurs when the base is the absolute value of a sum of at most four signed decimal terms with distinct positions and digit magnitudes from one to nine, excluding bases at most one. | [Integer enumeration](Checks/Sparse.md), signed mode |
+| 7 | For fixed $J$, at most $O_J(X^{0.934})$ bases up to $X$ have at most $J$ zeros in their fortieth powers. | [Written proof](Checks/Density.md) · [Lean estimates](Proofs/FortiethPowers/Density.lean) · [Residue calculation](Checks/residues.py) |
+
+The Lean portion of item 7 includes the bound $(73/16)^m$ on the number of length-$m$ words on digits one through nine divisible by $2^m$. The Fourier estimate and its application to all bases are written arguments. Run `python3 Checks/residues.py` to check the base-five calculation.
+
+See [why the searches terminate](Checks/Sparse.md) and run `python3 Checks/sparse.py --jobs 4` to replay items 4 and 6.
+
+## Quantum information
+
+| No. | Result and scope | Evidence |
+| --- | --- | --- |
+| 8 | Lower bound of 35 CNOTs for exact preparation of the 23-qubit Golay zero under product inputs. | [Code distances](Proofs/Golay/CodeCheck.lean) · [Network inequalities](Proofs/Golay/CoreBound.lean) · [Argument](Checks/Golay.md) |
+| 9 | Fidelity above one half forces the same bound, with an additional cost for connected ancillary wires under the stated assumptions. | [Lean, with_ancillas](Proofs/Golay/CoreBound.lean) · [Argument and assumptions](Checks/Golay.md) |
+| 10 | Four classical messages suffice for two four-dimensional measurements at the level of perfect support. | [Proof](Checks/Ququarts/Proof.md) · [Python verifier](Checks/Ququarts/README.md) · [Lean rigidity lemmas](Proofs/Ququarts/Rigidity.lean) |
+
+Run `python3 Checks/golay.py` for items 8–9. Item 10 has [separate replay instructions](Checks/Ququarts/README.md#replay).
+
+Items 8–10 contain partial formalizations. The tensor-network reduction in items 8–9 and the full enumeration in item 10 are outside Lean. For item 10 see also [Yi Yu's work](https://doi.org/10.5281/zenodo.25110949) for the same answer and a related method. No priority claim is made here.
