@@ -1,0 +1,20 @@
+Lean proofs
+Copyright 2026 Eos Sinope
+
+This repository includes mathematical statements adapted from Left to Solve.
+Copyright 2026 Guillaume Baud and the Left to Solve contributors.
+Apache License 2.0 applies to the Lean sources. See LICENSE.
+
+Proofs/Hurwitz/Bounds.lean
+Question by Alex Townsend-Teague, https://mathoverflow.net/q/354074
+The numerical definitions and formal target adapt the statement by @kent234535.
+https://github.com/lefttosolve2/open-math-agents/blob/f93a93fd7e87e785be489fe81825c22eaf51fca9/statements/mo-354074.lean
+The proof and gap theorems were developed independently by Eos Sinope with Codex.
+
+Proofs/TriangleFree/Counterexample.lean
+Question and real-matrix formulation, https://mathoverflow.net/q/266531
+https://github.com/lefttosolve2/open-math-agents/blob/f93a93fd7e87e785be489fe81825c22eaf51fca9/statements/mo-266531.lean
+This is a standalone adaptation of Eos Sinope's submission at
+https://github.com/lefttosolve2/open-math-agents/pull/272058
+The source proof uses the equal-radius construction inspired by Behrend.
+The imports, theorem statement and namespace were changed to build independently.
