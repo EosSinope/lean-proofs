@@ -11,6 +11,8 @@ cd Checks/Percolation
 python3 extrema.py
 python3 direct.py
 python3 pins.py --full
+python3 rank.py --full
+python3 rank.py
 python3 transfer.py 8
 python3 repeat.py
 python3 repeat.py --repeat
@@ -18,6 +20,7 @@ python3 repeat.py --repeat
 
 - **extrema.py** builds and checks both extremal examples by actual edge deletion for widths 2–18 and heights 1–18. Run `python3 draw.py` to regenerate the figure.
 - [**Sparse pinning experiments**](Pinning.md) report 14 paired estimates up to 1024 × 512 and an exact check of the correlated counterexample.
+- **rank.py** checks [the paired-rank formula](../../Proofs/Percolation/Local.md) with exact fractions or reads 14 recorded histograms. See the linked proof for C simulation and replay commands.
 - **pins.py** checks [the pinning criterion](../../Proofs/Percolation/Pins.md) with exact fractions on 75 rectangles or 101 with `--full`. Requires Python 3.10 or later.
 - **direct.py** enumerates open edges in Gray code order and removes each open bond to determine whether it is pivotal. It checks ten small rectangles against the transfer method. For the larger cases it omits vertical edges on the left and right sides. These edges can be removed without changing a crossing or its pivotal bonds.
 - **transfer.py** uses arbitrary-precision integers. It reports width, height, crossing count, rightward and leftward pivotal counts, conditional signed mean and elapsed seconds. The counts omit the two sides' vertical bonds. Multiply the first three counts by $4^h$ to restore them. The ratio is unchanged.

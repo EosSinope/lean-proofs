@@ -71,6 +71,8 @@ The signed response idea also appears in [the project's discussion](https://left
 
 ## What remains
 
+[Result 17](Local.md) bounds the error from discarding all but a shrinking fraction of the arrow counts by $1/M$, where $M$ is the number of horizontal bonds. The unconditional estimate and its application to paired crossing probabilities are verified in Lean. The local comparison that would imply divergence remains open.
+
 [Result 16](Pins.md) reduces divergence to two estimates on forcing a random subset of horizontal edges to point east. The one-edge identity and the conditional implication are proved in Lean. The two estimates remain open.
 
 [Result 15](Conditioning.md) also rules out proving positivity by averaging middle bonds using reflection symmetry and independence between the two halves alone.

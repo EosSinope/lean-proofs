@@ -148,6 +148,52 @@ def sparseClaim : Prop :=
 
 theorem sparse : sparseClaim := EastPins.sparse_limit
 
+
+def horizontalSet (w h : ℕ) :=
+  (univ ×ˢ univ : Finset (Vertex w h × Vertex w h)).filter (fun xy =>
+    (grid w h).Adj xy.1 xy.2 ∧ xy.1.1.val < xy.2.1.val)
+
+def fixedCount (w h r : ℕ) : ℝ :=
+  let samples := (grid w h).edgeFinset.powerset
+  let E := horizontalSet w h
+  let runs := E.powersetCard (min r E.card)
+  let succeeds := fun (S : Finset (Vertex w h × Vertex w h)) (ω : Configuration w h) =>
+    ∃ x y : Vertex w h, x.1.val = 0 ∧ y.1.val = w ∧
+      Relation.ReflTransGen (fun u v =>
+        ((openGraph ω).Adj u v ∧ u.1 = v.1) ∨ (u,v) ∈ S ∨ (v,u) ∈ E \ S) x y
+  (∑ A ∈ runs, ((samples.filter (succeeds A)).card : ℝ)) /
+    ((runs.card : ℝ) * (samples.filter Crosses).card)
+
+def rankClaim : Prop :=
+  (∀ a : ℝ, 1 ≤ a → ∀ᶠ n : ℕ in atTop,
+    let w := ⌊a * (n : ℝ)⌋₊
+    ∀ i, i+2 ≤ (horizontalSet w n).card →
+      fixedCount w n i * fixedCount w n (i+2) ≤ fixedCount w n (i+1)^2) →
+  (∀ a : ℝ, 1 ≤ a → ∃ c : ℝ, 0 < c ∧ ∀ δ : ℝ, 0 < δ → ∀ᶠ n : ℕ in atTop,
+    let w := ⌊a * (n : ℝ)⌋₊
+    ∃ r : ℕ, r ≤ (horizontalSet w n).card ∧ 2*r ≤ (1+δ)*((horizontalSet w n).card:ℝ) ∧
+      1+c ≤ fixedCount w n r) →
+  ∀ a : ℝ, 1 ≤ a →
+    let f := fun n : ℕ => expectedSignedCount ⌊a * (n : ℝ)⌋₊ n
+    Tendsto f atTop atTop ∧ (∀ᶠ n in atTop, 0 < f n)
+
+theorem rankTransfer : rankClaim := ArrowGrid.ratio_limit
+
+def localClaim : Prop :=
+  (∀ a : ℝ, 1 ≤ a → ∀ b : ℝ, 0 < b → ∀ᶠ n : ℕ in atTop,
+    let w := ⌊a * (n:ℝ)⌋₊
+    let m := (horizontalSet w n).card
+    let q := fixedCount w n
+    let radius := Real.sqrt (2*m*Real.log (1+(m:ℝ)^2*q m))
+    ∀ i, i ≤ m → |2*(i:ℝ)-m| ≤ max radius (Real.sqrt (9*m)) →
+      (if (m:ℝ)/4 ≤ (2*(i:ℝ)-m)^2 ∧ (2*(i:ℝ)-m)^2 ≤ 9*m then b else -b/10)
+        ≤ ((2*(i:ℝ)-m)*q i + (2*((m-i:ℕ):ℝ)-m)*q (m-i))/2) →
+  ∀ a : ℝ, 1 ≤ a →
+    let f := fun n : ℕ => expectedSignedCount ⌊a * (n : ℝ)⌋₊ n
+    Tendsto f atTop atTop ∧ (∀ᶠ n in atTop, 0 < f n)
+
+theorem localTransfer : localClaim := ArrowGrid.local_limit
+
 end
 end Percolation
 
@@ -159,6 +205,21 @@ run_cmd do
       ``Percolation.pairIdentity,
       ``Percolation.derivative,
       ``Percolation.sparse,
+      ``Percolation.rankTransfer,
+      ``Percolation.localTransfer,
+      ``ArrowGrid.score_eq,
+      ``ArrowGrid.localization,
+      ``ArrowGrid.cutoff_size,
+      ``ArrowGrid.central_iff,
+      ``ArrowGrid.band_estimate,
+      ``ArrowGrid.switching,
+      ``ArrowGrid.transform,
+      ``ArrowGrid.support,
+      ``ArrowGrid.monotone_of_shape,
+      ``ArrowGrid.submulti,
+      ``ArrowGrid.rank_bound,
+      ``ArrowGrid.rank_to_sparse,
+      ``RankPin.rank_criterion,
       ``EastPins.single_pin,
       ``EastPins.finite_bound,
       ``SignedContacts.weighted,
