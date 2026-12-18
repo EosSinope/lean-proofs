@@ -12,6 +12,7 @@ The numbers are stable identifiers. [Verification instructions](README.md#verifi
 | 15 | Negative conditional mean under symmetric two-pattern wiring of each half | [Written proof](Proofs/Percolation/Conditioning.md) · [Exhaustive check](Checks/Percolation/middle.py) |
 | 16 | Conditional reduction to the crossing probabilities after forcing horizontal arrows east | [Criterion](Proofs/Percolation/Pins.md) · [Lean](Proofs/Percolation/Pins.lean) · [Counts](Checks/Percolation/pins.py) · [Experiments](Checks/Percolation/Pinning.md) · [PR](https://github.com/lefttosolve2/open-math-agents/pull/315216) |
 | 17 | A central range of arrow counts determines the signed mean to within 1/M | [Estimate](Proofs/Percolation/Local.md) · [Lean](Proofs/Percolation/Local.lean) · [Paired checks](Checks/Percolation/rank.py) |
+| 18 | Fixing the verticals can drive the conditional horizontal mean to negative infinity | [Written proof](Proofs/Percolation/Strips.md) · [Exact bounds](Checks/Percolation/strips.py) |
 
 The extremal bounds, counting identities and conditional reduction are formalized. Attainment has a written proof. Growth of the conditional mean remains open.
 

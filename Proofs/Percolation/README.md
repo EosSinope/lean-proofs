@@ -71,6 +71,8 @@ The signed response idea also appears in [the project's discussion](https://left
 
 ## What remains
 
+[Result 18](Strips.md) rules out proving the comparison one vertical configuration at a time. For a rare family of such configurations, the conditional horizontal mean tends to negative infinity.
+
 [Result 17](Local.md) bounds the error from discarding all but a shrinking fraction of the arrow counts by $1/M$, where $M$ is the number of horizontal bonds. The unconditional estimate and its application to paired crossing probabilities are verified in Lean. The local comparison that would imply divergence remains open.
 
 [Result 16](Pins.md) reduces divergence to two estimates on forcing a random subset of horizontal edges to point east. The one-edge identity and the conditional implication are proved in Lean. The two estimates remain open.

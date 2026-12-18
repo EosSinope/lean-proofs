@@ -54,6 +54,8 @@ It would suffice to prove the following for each fixed aspect ratio and every $b
 
 For a concrete obstacle, take a $3\times2$ grid. From left to right the sets of east-pointing rows on the three cuts are $\{0\},\{0,2\},\{2\}$. Open only the vertical bonds between rows 0 and 1 at column 2 and rows 1 and 2 at column 1. The unique passage goes east twice, up, west, up and east twice. Turning its west arrow east destroys the crossing. An argument for the comparison must control such losses on average.
 
+[Result 18](Strips.md) gives a stronger obstruction. For a particular family of fixed vertical configurations, averaging all horizontal arrows gives a score tending to negative infinity uniformly on this band.
+
 ## A separate route via log-concavity
 
 [Window.lean](Window.lean) also completes the transfer from two conjectural estimates on $q$ to the [sparse pinning criterion](Pins.md). For each fixed aspect ratio assume the following.
