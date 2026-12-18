@@ -4,6 +4,8 @@
 
 The signed mean is exactly the proportional gain from forcing one uniformly chosen horizontal bond to point east, multiplied by the number of horizontal bonds. This gives a way to study divergence through two inequalities about crossing probabilities. **Both inequalities remain open in general.**
 
+[Left to Solve PR #315216](https://github.com/lefttosolve2/open-math-agents/pull/315216) · [Shape criterion and correlated counterexample](Shape.md) · [Larger-grid experiments](../../Checks/Percolation/Pinning.md)
+
 ## One replacement
 
 In the [original experiment](README.md), choose a uniform $k$-subset of the $M=w(h+1)$ horizontal bonds independently of the sample. Replace each chosen bond, open or closed, by an eastward arrow. All other bonds keep their original states. Write $P_k$ for the resulting crossing probability and $B(k)=P_k/P_0$.
