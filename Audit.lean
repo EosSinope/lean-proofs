@@ -117,6 +117,37 @@ def responseClaim : Prop :=
 
 theorem derivative : responseClaim := DirectedResponse.response_slope
 
+open Filter
+
+def pinSet (w h : ℕ) :=
+  (univ ×ˢ univ : Finset (Vertex w h × Vertex w h)).filter (fun xy =>
+    (grid w h).Adj xy.1 xy.2 ∧ xy.1.1.val < xy.2.1.val)
+
+def amplification (w h k : ℕ) : ℝ :=
+  let samples := (grid w h).edgeFinset.powerset
+  let choices := (pinSet w h).powersetCard k
+  let passes := fun (S : Finset (Vertex w h × Vertex w h)) (A : Configuration w h) =>
+    ∃ x y : Vertex w h, x.1.val = 0 ∧ y.1.val = w ∧
+      Relation.ReflTransGen (fun u v =>
+        ((openGraph A).Adj u v ∧ (v,u) ∉ S) ∨ (u,v) ∈ S) x y
+  (∑ S ∈ choices, ((samples.filter (passes S)).card : ℝ)) /
+    ((choices.card : ℝ) * (samples.filter Crosses).card)
+
+def sparseClaim : Prop :=
+  (∀ a : ℝ, 1 ≤ a → ∀ᶠ n : ℕ in atTop,
+    let w := ⌊a * (n : ℝ)⌋₊
+    ∀ i j : ℕ, 0 < i → 0 < j → i + j ≤ (pinSet w n).card →
+      amplification w n (i+j) ≤ amplification w n i * amplification w n j) →
+  (∀ a : ℝ, 1 ≤ a → ∃ c : ℝ, 0 < c ∧ ∀ ε : ℝ, 0 < ε → ∀ᶠ n : ℕ in atTop,
+    let w := ⌊a * (n : ℝ)⌋₊
+    ∃ k : ℕ, 0 < k ∧ k ≤ (pinSet w n).card ∧ (k : ℝ) ≤ ε * (pinSet w n).card ∧
+      Real.exp c ≤ amplification w n k) →
+  ∀ a : ℝ, 1 ≤ a →
+    let f := fun n : ℕ => expectedSignedCount ⌊a * (n : ℝ)⌋₊ n
+    Tendsto f atTop atTop ∧ (∀ᶠ n in atTop, 0 < f n)
+
+theorem sparse : sparseClaim := EastPins.sparse_limit
+
 end
 end Percolation
 
@@ -127,6 +158,9 @@ run_cmd do
       ``CutFlow.two_units,
       ``Percolation.pairIdentity,
       ``Percolation.derivative,
+      ``Percolation.sparse,
+      ``EastPins.single_pin,
+      ``EastPins.finite_bound,
       ``SignedContacts.weighted,
       ``DirectedResponse.mix_slope,
       ``ZerolessDensity.legal_iff,

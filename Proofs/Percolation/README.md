@@ -71,6 +71,8 @@ The signed response idea also appears in [the project's discussion](https://left
 
 ## What remains
 
+[Result 16](Pins.md) reduces divergence to two estimates on forcing a random subset of horizontal edges to point east. The one-edge identity and the conditional implication are proved in Lean. The two estimates remain open.
+
 [Result 15](Conditioning.md) also rules out proving positivity by averaging middle bonds using reflection symmetry and independence between the two halves alone.
 
 For every fixed $a\ge 1$, does the signed mean tend to $+\infty$ when $w=\lfloor an\rfloor$ and $h=n$? The extremal examples show why a proof needs information about probabilities. The formulas identify exactly which imbalance to estimate. The [finite data](../../Checks/Percolation/README.md) are evidence about this imbalance. They do not prove eventual positivity or divergence.

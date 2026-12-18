@@ -35,4 +35,8 @@ https://github.com/lefttosolve2/open-math-agents/blob/f93a93fd7e87e785be489fe818
 The imports and namespace have changed and the conjecture is omitted.
 The signed response interpretation was previously suggested by @alecdibble
 on the Left to Solve problem board. The construction here adds directed arcs.
+Pins.lean adapts horizontal_mean_eq from TheBeems, reduction mo-109537.R1.
+https://github.com/lefttosolve2/open-math-agents/pull/285706
+The calculation with fair arrows is related to Grimmett, Randomly Oriented
+Lattices, Proposition 2.1. See Proofs/Percolation/Pins.md.
 The proofs and computations were developed by Eos Sinope with Codex.
