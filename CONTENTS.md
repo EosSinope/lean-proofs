@@ -9,6 +9,7 @@ The numbers are stable identifiers. [Verification instructions](README.md#verifi
 | No. | Result | Verification |
 | --- | --- | --- |
 | 14 | Sharp horizontal range on a single crossing, contact formula and directional derivative | [Bounds](Proofs/Percolation/Cut.lean) · [Contacts](Proofs/Percolation/Contacts.lean) · [Derivative](Proofs/Percolation/Response.lean) · [Checks](Checks/Percolation/README.md) |
+| 15 | Negative conditional mean under symmetric two-pattern wiring of each half | [Written proof](Proofs/Percolation/Conditioning.md) · [Exhaustive check](Checks/Percolation/middle.py) |
 
 The two inequalities and both identities are formalized. Attainment has a written proof. Growth of the conditional mean remains open.
 

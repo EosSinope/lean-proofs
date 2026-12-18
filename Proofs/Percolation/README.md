@@ -71,6 +71,8 @@ The signed response idea also appears in [the project's discussion](https://left
 
 ## What remains
 
+[Result 15](Conditioning.md) also rules out proving positivity by averaging middle bonds using reflection symmetry and independence between the two halves alone.
+
 For every fixed $a\ge 1$, does the signed mean tend to $+\infty$ when $w=\lfloor an\rfloor$ and $h=n$? The extremal examples show why a proof needs information about probabilities. The formulas identify exactly which imbalance to estimate. The [finite data](../../Checks/Percolation/README.md) are evidence about this imbalance. They do not prove eventual positivity or divergence.
 
 The grid definitions adapt [@romechenko's formal statement](https://github.com/lefttosolve2/open-math-agents/pull/138814). The Lean modules here contain no assumed version of the open conjecture.
