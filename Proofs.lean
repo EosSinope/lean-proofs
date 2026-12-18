@@ -5,5 +5,7 @@ import Proofs.FortiethPowers.Sparse
 import Proofs.Golay.CodeCheck
 import Proofs.Golay.CoreBound
 import Proofs.Hurwitz.Bounds
+import Proofs.Percolation.Cut
+import Proofs.Percolation.Response
 import Proofs.Ququarts.Rigidity
 import Proofs.TriangleFree.Counterexample

@@ -2,6 +2,16 @@
 
 The numbers are stable identifiers. [Verification instructions](README.md#verification) cover all Lean modules in this repository. Computations and companion projects have separate commands below.
 
+## Percolation
+
+### [Signed pivotal edges on rectangles](Proofs/Percolation/README.md)
+
+| No. | Result | Verification |
+| --- | --- | --- |
+| 14 | Sharp horizontal range on a single crossing, contact formula and directional derivative | [Bounds](Proofs/Percolation/Cut.lean) · [Contacts](Proofs/Percolation/Contacts.lean) · [Derivative](Proofs/Percolation/Response.lean) · [Checks](Checks/Percolation/README.md) |
+
+The two inequalities and both identities are formalized. Attainment has a written proof. Growth of the conditional mean remains open.
+
 ## Extremal combinatorics
 
 ### [Minimum rank of triangle-free matrices](Proofs/TriangleFree/README.md)

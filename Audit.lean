@@ -62,9 +62,73 @@ theorem puncturedGap (g n : ℕ) (ms : List ℕ) (hm : ∀ m ∈ ms, 2 ≤ m)
       (g = 0 ∧ n = 1 ∧ ms.Perm [2,3] ∧ Hurwitz.negOrbEuler g n ms = 1/6) :=
   Hurwitz.puncturedGap g n ms hm hp hn
 
+namespace Percolation
+open Finset PercolationGrid
+open scoped Classical
+noncomputable section
+
+def TerminalPair {w h : ℕ} (state : Configuration w h) (u v : Vertex w h) : Prop :=
+  (grid w h).Adj u v ∧ ¬ Crosses state ∧
+  (∃ start : Vertex w h, start.1.val = 0 ∧ (openGraph state).Reachable start u) ∧
+  (∃ stop : Vertex w h, stop.1.val = w ∧ (openGraph state).Reachable v stop)
+
+def pairClaim : Prop :=
+  ∀ w h : ℕ,
+    let samples := (grid w h).edgeFinset.powerset
+    let contacts := fun u v : Vertex w h =>
+      (samples.filter fun state => TerminalPair state u v).card
+    expectedSignedCount w h =
+      ((∑ u, ∑ v, if squaredRadius u < squaredRadius v then
+        ((contacts u v : ℤ) - contacts v u) else 0 : ℤ) : ℝ) /
+          (samples.filter Crosses).card
+
+def extremalClaim : Prop :=
+  ∀ {w h : ℕ} {ω : Configuration w h},
+    2 ≤ w → 1 ≤ h → ω ⊆ (grid w h).edgeFinset → Crosses ω →
+    let s : ℤ := ∑ x : Fin w, ∑ y : Fin (h+1),
+      ((if OrientedPivotal ω (x.castSucc,y) (x.succ,y) then 1 else 0) -
+      (if OrientedPivotal ω (x.succ,y) (x.castSucc,y) then 1 else 0));
+    - ((w - 2 : ℕ) : ℤ) * (((h - 1) / 3 : ℕ) : ℤ) ≤ s ∧
+    s ≤ (w : ℤ) + ((w - 2 : ℕ) : ℤ) * ((h / 3 : ℕ) : ℤ)
+
+theorem cutBound : extremalClaim := @PercolationExtrema.extrema
+
+theorem pairIdentity : pairClaim := SignedContacts.radial
+
+def admits {w h : ℕ} (state : Configuration w h)
+    (extra : Finset (Vertex w h × Vertex w h)) : Prop :=
+  ∃ l r : Vertex w h, l.1.val = 0 ∧ r.1.val = w ∧
+    Relation.ReflTransGen (fun u v => (openGraph state).Adj u v ∨ (u,v) ∈ extra) l r
+
+def addedCount (w h : ℕ) (forward : Vertex w h → Vertex w h → Prop) (t : ℝ) : ℝ :=
+  let arrows := (univ ×ˢ univ).filter fun (x : Vertex w h × Vertex w h) =>
+    (grid w h).Adj x.1 x.2 ∧ forward x.1 x.2
+  ∑ state ∈ (grid w h).edgeFinset.powerset, ∑ extra ∈ arrows.powerset,
+    t ^ extra.card * (1 - t) ^ (arrows.card - extra.card) *
+      (if ¬ Crosses state ∧ admits state extra then (1:ℝ) else 0)
+
+def responseClaim : Prop :=
+  ∀ w h : ℕ, HasDerivAt
+    (fun p : ℝ =>
+      (addedCount w h (fun x y => squaredRadius x < squaredRadius y) p -
+       addedCount w h (fun x y => squaredRadius y < squaredRadius x) p) /
+        ((grid w h).edgeFinset.powerset.filter Crosses).card)
+    (expectedSignedCount w h) 0
+
+theorem derivative : responseClaim := DirectedResponse.response_slope
+
+end
+end Percolation
+
 run_cmd do
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
   for decl in #[``triangleFree, ``hurwitz, ``closedGap, ``puncturedGap,
+      ``Percolation.cutBound,
+      ``CutFlow.two_units,
+      ``Percolation.pairIdentity,
+      ``Percolation.derivative,
+      ``SignedContacts.weighted,
+      ``DirectedResponse.mix_slope,
       ``ZerolessDensity.legal_iff,
       ``ZerolessDensity.transition,
       ``ZerolessDensity.count_bound,

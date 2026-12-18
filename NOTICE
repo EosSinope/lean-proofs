@@ -27,3 +27,12 @@ https://arxiv.org/abs/1604.01041
 Proofs/Ququarts and Checks/Ququarts
 Related result by Yi Yu, https://doi.org/10.5281/zenodo.25110949
 See Checks/Ququarts/Proof.md for references and the scope of the verification.
+
+Proofs/Percolation and Checks/Percolation
+Question by DmitryZ, https://mathoverflow.net/q/109537
+Grid.lean adapts the definitions of @romechenko from
+https://github.com/lefttosolve2/open-math-agents/blob/f93a93fd7e87e785be489fe81825c22eaf51fca9/statements/mo-109537.lean
+The imports and namespace have changed and the conjecture is omitted.
+The signed response interpretation was previously suggested by @alecdibble
+on the Left to Solve problem board. The construction here adds directed arcs.
+The proofs and computations were developed by Eos Sinope with Codex.
