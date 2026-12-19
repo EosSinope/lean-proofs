@@ -8,6 +8,7 @@ import Proofs.Hurwitz.Bounds
 import Proofs.Percolation.Cut
 import Proofs.Percolation.Pins
 import Proofs.Percolation.Local
+import Proofs.Percolation.Contraction
 import Proofs.Percolation.Response
 import Proofs.Ququarts.Rigidity
 import Proofs.TriangleFree.Counterexample

@@ -14,6 +14,7 @@ python3 pins.py --full
 python3 rank.py --full
 python3 rank.py
 python3 strips.py
+python3 quadrature.py --full
 python3 transfer.py 8
 python3 repeat.py
 python3 repeat.py --repeat
@@ -21,6 +22,7 @@ python3 repeat.py --repeat
 
 - **extrema.py** builds and checks both extremal examples by actual edge deletion for widths 2–18 and heights 1–18. Run `python3 draw.py` to regenerate the figure.
 - [**Sparse pinning experiments**](Pinning.md) report 14 paired estimates up to 1024 × 512 and an exact check of the correlated counterexample.
+- **quadrature.py** tests the [fixed comparison rule](../../Proofs/Percolation/Fixed.md) with one, two and three pairs against independent counts. The full run checks 45 grids. The default checks 21.
 - **strips.py** checks the [fixed-vertical counterexample](../../Proofs/Percolation/Strips.md) by exhaustive enumeration on three small geometries and rational bounds on six larger ones.
 - **rank.py** checks [the paired-rank formula](../../Proofs/Percolation/Local.md) with exact fractions or reads 14 recorded histograms. See the linked proof for C simulation and replay commands.
 - **pins.py** checks [the pinning criterion](../../Proofs/Percolation/Pins.md) with exact fractions on 75 rectangles or 101 with `--full`. Requires Python 3.10 or later.

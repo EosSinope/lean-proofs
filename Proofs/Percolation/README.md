@@ -71,6 +71,8 @@ The signed response idea also appears in [the project's discussion](https://left
 
 ## What remains
 
+[Result 19](Fixed.md) recovers the signed mean to vanishing error from a fixed number of paired crossing comparisons. The proof uses a short exploration and positive weights. The finite estimate is verified in Lean. Growth would follow from a large enough advantage at one pair and bounded losses at the remaining pairs.
+
 [Result 18](Strips.md) rules out proving the comparison one vertical configuration at a time. For a rare family of such configurations, the conditional horizontal mean tends to negative infinity.
 
 [Result 17](Local.md) bounds the error from discarding all but a shrinking fraction of the arrow counts by $1/M$, where $M$ is the number of horizontal bonds. The unconditional estimate and its application to paired crossing probabilities are verified in Lean. The local comparison that would imply divergence remains open.

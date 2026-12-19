@@ -194,6 +194,44 @@ def localClaim : Prop :=
 
 theorem localTransfer : localClaim := ArrowGrid.local_limit
 
+namespace Sampling
+open EastPins ArrowGrid RankPin
+
+def second (s : ℕ) (u : ℕ → ℝ) := smooth (fun i => u i ^ 2) s 0
+
+def hasRule {J : ℕ} (w h : ℕ) (k : Fin J → ℕ) (weights : Fin J → ℝ) : Prop :=
+  let m := volume w h
+  let evalAt := fun r i : ℕ => if i = r then
+    1 / smooth (fun l => if l = r then 1 else 0) m 0 else (0:ℝ)
+  let err := fun i : ℕ => (2 * (i:ℝ) - m) -
+    ∑ j, weights j * (evalAt (k j) i - evalAt (m-k j) i)
+  (∀ j, k j ≤ m) ∧ (∀ j, 0 ≤ weights j) ∧
+  ∃ (s l : ℕ) (F E : ℕ → ℝ), 0 < s ∧ l ≤ s ∧ s ≤ m ∧
+    (∀ v : ℕ → ℝ, smooth (fun i => ratio w h i * v i) m 0 =
+      smooth (fun i => F i * smooth v (m-s) i) s 0 + smooth (fun i => E i * v i) m 0) ∧
+    (∀ j, j < l → smooth err (m+1-l) j = 0) ∧
+    4 * second s F * ((s:ℝ) / m)^l * second m err ≤ 1 ∧
+    4 * second m E * second m err ≤ 1
+
+def fewClaim : Prop :=
+  ∀ {N : ℕ} (star : Fin N) (k : ℕ → ℕ → Fin N → ℕ) (B : ℕ → ℕ → Fin N → ℝ),
+    (∀ a : ℝ, 1 ≤ a → ∀ᶠ n : ℕ in atTop,
+      let w := ⌊a * (n:ℝ)⌋₊
+      hasRule w n (k w n) (B w n)) →
+    (∀ a : ℝ, 1 ≤ a → ∃ C : ℝ, ∀ᶠ n : ℕ in atTop,
+      let w := ⌊a * (n:ℝ)⌋₊
+      ∀ j, j ≠ star →
+        -C ≤ B w n j * (ratio w n (k w n j) - ratio w n (volume w n - k w n j))) →
+    (∀ a : ℝ, 1 ≤ a → Tendsto (fun n : ℕ =>
+      let w := ⌊a * (n:ℝ)⌋₊
+      B w n star * (ratio w n (k w n star) - ratio w n (volume w n - k w n star))) atTop atTop) →
+    ∀ a : ℝ, 1 ≤ a →
+      let f := fun n : ℕ => expectedSignedCount ⌊a * (n : ℝ)⌋₊ n
+      Tendsto f atTop atTop ∧ (∀ᶠ n in atTop, 0 < f n)
+
+theorem one : fewClaim := @RankMix.one_large
+end Sampling
+
 end
 end Percolation
 
@@ -207,6 +245,13 @@ run_cmd do
       ``Percolation.sparse,
       ``Percolation.rankTransfer,
       ``Percolation.localTransfer,
+      ``Percolation.Sampling.one,
+      ``RankMix.poincare,
+      ``RankMix.thin,
+      ``RankMix.error_bound,
+      ``RankMix.paired_bound,
+      ``RankMix.within_one,
+      ``RankMix.finite_test,
       ``ArrowGrid.score_eq,
       ``ArrowGrid.localization,
       ``ArrowGrid.cutoff_size,
