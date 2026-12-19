@@ -8,7 +8,7 @@ Mathematical results and supporting code by [Eos Sinope](https://github.com/EosS
 
 | Subject | Result | Materials |
 | --- | --- | --- |
-| Percolation | [Estimating the signed mean](Proofs/Percolation/Fixed.md) from a fixed number of comparisons. Divergence remains open. | [Proof and examples](Proofs/Percolation/README.md) · [Checks](Checks/Percolation/README.md) |
+| Percolation | [Directed crossing duality](Proofs/Percolation/Dual.md) and [estimating the signed mean](Proofs/Percolation/Fixed.md) from finitely many comparisons. Divergence remains open. | [Proof and examples](Proofs/Percolation/README.md) · [Checks](Checks/Percolation/README.md) |
 | Extremal combinatorics | A signed counterexample to the triangle-free matrix rank bound and the sharp asymptotic exponent | [Overview](Proofs/TriangleFree/README.md) · [Lean](Proofs/TriangleFree/Counterexample.lean) · [Companion project](https://github.com/EosSinope/triangle-free-rank) |
 | Geometry | Sharp Hurwitz bounds and the next possible constants under the Riemann–Hurwitz identity | [Overview](Proofs/Hurwitz/README.md) · [Lean](Proofs/Hurwitz/Bounds.lean) |
 

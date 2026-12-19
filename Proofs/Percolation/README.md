@@ -71,6 +71,8 @@ The signed response idea also appears in [the project's discussion](https://left
 
 ## What remains
 
+[Result 20](Dual.md) proves an exact duality in Lean. A written argument shows that adding one column changes the signed mean by a quantity tending to zero. This lets us move the square problem to a rectangle with crossing probability exactly one half. The required advantage above one half remains open.
+
 [Result 19](Fixed.md) recovers the signed mean to vanishing error from a fixed number of paired crossing comparisons. The proof uses a short exploration and positive weights. The finite estimate is verified in Lean. Growth would follow from a large enough advantage at one pair and bounded losses at the remaining pairs.
 
 [Result 18](Strips.md) rules out proving the comparison one vertical configuration at a time. For a rare family of such configurations, the conditional horizontal mean tends to negative infinity.

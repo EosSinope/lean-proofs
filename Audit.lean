@@ -232,6 +232,27 @@ def fewClaim : Prop :=
 theorem one : fewClaim := @RankMix.one_large
 end Sampling
 
+namespace Direction
+
+theorem planar (w k : ℕ) (hk : 0 < k) (E V : ℕ → ℕ → Prop) :
+    (∃ j, ArrowDual.Reached ⟨E,V⟩ w k w j) ↔
+      ¬∃ i, ArrowDual.Reached ⟨fun j i => ¬ E i j, fun j i => ¬ V i j⟩ k w k i :=
+  ArrowDual.crossing_iff _ _ _ hk
+
+abbrev Bits (w k : ℕ) := Finset (Fin w × Fin k)
+
+def boards {w k : ℕ} (a : 0 < w) (b : 0 < k) (r : ℕ) : ℕ :=
+  let loc := fun i j => ((⟨i % w,Nat.mod_lt _ a⟩ : Fin w), (⟨j % k,Nat.mod_lt _ b⟩ : Fin k))
+  ∑ pair : Bits w k × Bits w k, if pair.1.card = r ∧
+    ∃ j, ArrowDual.Reached ⟨fun x y => loc x y ∈ pair.1, fun x y => loc x y ∈ pair.2⟩ w k w j
+    then 1 else 0
+
+theorem twoCounts {w k r : ℕ} (a : 0 < w) (b : 0 < k) (hr : r ≤ w*k) :
+    boards a b r + boards b a (w*k-r) = (w*k).choose r * 2^(w*k) :=
+  ArrowDual.counts a b hr
+
+end Direction
+
 end
 end Percolation
 
@@ -246,6 +267,10 @@ run_cmd do
       ``Percolation.rankTransfer,
       ``Percolation.localTransfer,
       ``Percolation.Sampling.one,
+      ``Percolation.Direction.planar,
+      ``Percolation.Direction.twoCounts,
+      ``ArrowDual.half,
+      ``ArrowDual.moment_duality,
       ``RankMix.poincare,
       ``RankMix.thin,
       ``RankMix.error_bound,
