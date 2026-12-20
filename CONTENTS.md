@@ -21,6 +21,8 @@ The numbers are stable identifiers. [Verification instructions](README.md#verifi
 | 24 | On the second cut in any width of at least two, eastward pivotal occurrences dominate westward ones by at least three to one in expectation | [Proof](Proofs/Percolation/Bias.md#24-a-boundary-inequality-in-all-sizes) · [Lean arithmetic](Proofs/Percolation/Bias.lean) · [Checks](Checks/Percolation/bias_audit.py) |
 | 25 | Strict positive bias on every cut at every width for strips with up to ten rows | [Proof](Proofs/Percolation/Bias.md#25-every-cut-of-a-strip-of-up-to-ten-rows) · [Lean tail estimate](Proofs/Percolation/Bias.lean) · [Certificate](Checks/Percolation/bias.py) |
 | 26 | Adding a single source contact can increase the signed cut mean by an unbounded factor | [Written proof](Proofs/Percolation/Source.md) · [Two exact counts](Checks/Percolation/source_merge.py) |
+| 27 | A signed sum rule for pairs of pivotals on open horizontal runs | [Proof](Proofs/Percolation/Gap.md) · [Lean lemmas](Proofs/Percolation/Gap.lean) · [Deletion checks](Checks/Percolation/gap_audit.py) |
+| 28 | Error bounds for large gaps and the boundary layer in the signed mean | [Proof and open comparison](Proofs/Percolation/GapScales.md) · [Data](Checks/Percolation/gap_stats.csv) |
 
 The extremal bounds, counting identities and conditional reduction are formalized. Attainment has a written proof. Growth of the conditional mean remains open.
 

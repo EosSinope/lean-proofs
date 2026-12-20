@@ -22,6 +22,9 @@ python3 spread.py
 python3 bias.py 10
 python3 bias_audit.py
 python3 source_merge.py
+python3 gap_audit.py
+cc -std=c11 -O3 -fPIC -shared gap.c -o gap.so
+python3 gap_stats.py
 python3 transfer.py 8
 python3 repeat.py
 python3 repeat.py --repeat
@@ -29,6 +32,8 @@ python3 repeat.py --repeat
 
 - **extrema.py** builds and checks both extremal examples by actual edge deletion for widths 2–18 and heights 1–18. Run `python3 draw.py` to regenerate the figure.
 - [**Sparse pinning experiments**](Pinning.md) report 14 paired estimates up to 1024 × 512 and an exact check of the correlated counterexample.
+- **gap_audit.py** counts [signed gaps and pivotal pairs](../../Proofs/Percolation/Gap.md) by endpoint, length and direction on all 25 shapes in the indicated enumeration. Boundary vertical bonds are suppressed.
+- **gap_stats.py** reproduces [the scale checks](gap_stats.csv) with fixed seeds. The two G columns are sums over all trials, counting zero on crossings. For each trial d is twice the signed count through distance r minus the count through twice that distance. The last two columns give the estimate and standard error for the mean of d divided by 2r. Scales from the same rectangle use the same samples. The code uses full rows before trimming.
 - **source_merge.py** compares primal and dual counts for [the extra source example](../../Proofs/Percolation/Source.md).
 - **bias.py** certifies the strict minimum over live partitions for every remaining length, with up to ten rows. The last two sizes account for most of the runtime. Run without Python optimization since the inequalities use assertions. See [the tail proof](../../Proofs/Percolation/Bias.md).
 - **bias_audit.py** checks small wirings by deletion, then compares the sum over cuts with the full transfer.

@@ -325,6 +325,33 @@ theorem second (t d : ℕ) :
 
 end StripBias
 
+namespace Gaps
+
+open PercolationGrid
+
+theorem pair {w h : ℕ} (a : Configuration w h) (u p q v : Vertex w h)
+    (hu : u ≠ p) (hv : q ≠ v) (distinct : s(u,p) ≠ s(q,v))
+    (h1 : s(u,p) ∉ a) (h2 : s(q,v) ∉ a) (path : (openGraph a).Reachable p q) :
+    (¬ Crosses a ∧ PivotalGaps.Left a u ∧ PivotalGaps.Right a v ∧
+      ¬ PivotalGaps.Left a p ∧ ¬ PivotalGaps.Right a q) ↔
+      OrientedPivotal (insert s(u,p) (insert s(q,v) a)) u p ∧
+      OrientedPivotal (insert s(u,p) (insert s(q,v) a)) q v :=
+  PivotalGaps.fill a u p q v hu hv distinct h1 h2 path
+
+theorem half (t : List (ℕ × ℤ)) (r : ℕ) (size : PivotalGaps.lengthSum t ≤ 2*r+1)
+    (bits : ∀ b ∈ t, b.2 = 0 ∨ b.2 = 1) (terminal : PivotalGaps.last 1 t = 0) :
+    0 ≤ PivotalGaps.row 1 t r := by
+  have b := PivotalGaps.half t 1 r size (Or.inr rfl) bits
+  rw [terminal] at b
+  omega
+
+theorem bound (D : ℕ → ℝ) (N : ℕ) (c B : ℝ)
+    (surplus : ∀ j < N, 2 * (2:ℝ)^j * c ≤ 2 * D (2^j) - D (2^(j+1)))
+    (endpoint : -(2:ℝ)^N * B ≤ D (2^N)) : N*c - B ≤ D 1 :=
+  PivotalGaps.lower D N c B surplus endpoint
+
+end Gaps
+
 end
 end Percolation
 
@@ -353,6 +380,13 @@ run_cmd do
       ``PivotalSpread.fourth,
       ``Percolation.StripBias.uniform,
       ``Percolation.StripBias.order,
+      ``Percolation.Gaps.pair,
+      ``Percolation.Gaps.half,
+      ``Percolation.Gaps.bound,
+      ``PivotalGaps.neutral,
+      ``PivotalGaps.choices,
+      ``PivotalGaps.telescope,
+      ``PivotalGaps.scale,
       ``CutBias.compare,
       ``Percolation.StripBias.second,
       ``RankMix.poincare,

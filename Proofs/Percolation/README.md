@@ -71,6 +71,8 @@ The signed response idea also appears in [the project's discussion](https://left
 
 ## Fluctuations
 
+[Result 27](Gap.md) counts the signed transitions between the two terminal clusters along each row. Including all distances gives an exact signed sum over pairs of pivotal edges. [Result 28](GapScales.md) bounds contributions from large distances and from a growing boundary layer. A lower bound for the average interior comparison remains open.
+
 [Result 26](Source.md) shows that the conditional signed mean on the next cut can increase by an unbounded factor when just one row is connected to the source. It also gives an exact example on a square of side ten.
 
 [Results 24 and 25](Bias.md) prove a directional bias on the second cut in every rectangle of width at least two, and on every cut at all widths for strips with up to ten rows of vertices. For those strips the fully wired source minimizes the conditional mean on the next cut. The bounds for strips use a finite integer calculation and a geometric tail estimate.
