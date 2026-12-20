@@ -23,6 +23,7 @@ The numbers are stable identifiers. [Verification instructions](README.md#verifi
 | 26 | Adding a single source contact can increase the signed cut mean by an unbounded factor | [Written proof](Proofs/Percolation/Source.md) · [Two exact counts](Checks/Percolation/source_merge.py) |
 | 27 | A signed sum rule for pairs of pivotals on open horizontal runs | [Proof](Proofs/Percolation/Gap.md) · [Lean lemmas](Proofs/Percolation/Gap.lean) · [Deletion checks](Checks/Percolation/gap_audit.py) |
 | 28 | Error bounds for large gaps and the boundary layer in the signed mean | [Proof and open comparison](Proofs/Percolation/GapScales.md) · [Data](Checks/Percolation/gap_stats.csv) |
+| 29 | At each intermediate distance both directions of terminal-cluster gaps occur on the same scale | [Written proof and exponent input](Proofs/Percolation/GapCounts.md) |
 
 The extremal bounds, counting identities and conditional reduction are formalized. Attainment has a written proof. Growth of the conditional mean remains open.
 
