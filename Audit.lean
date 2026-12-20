@@ -253,6 +253,30 @@ theorem twoCounts {w k r : ℕ} (a : 0 < w) (b : 0 < k) (hr : r ≤ w*k) :
 
 end Direction
 
+namespace Cancellation
+
+def contribution {w h : ℕ} (ω : Configuration w h) (e : Vertex w h × Vertex w h) : ℝ :=
+  let step := fun u v : Vertex w h =>
+    if OrientedPivotal ω u v then
+      if squaredRadius u < squaredRadius v then (1:ℝ) else -1
+    else 0
+  (step e.1 e.2 + step e.2 e.1) / 2
+
+def bound : Prop :=
+  ∀ (w h : ℕ) (outside : (Vertex w h × Vertex w h) → Configuration w h → ℝ)
+    (t radiusCost : ℝ), 0 < t →
+    let S := (grid w h).edgeFinset.powerset.filter (fun ω => Crosses ω)
+    let test := fun x : ℝ => -max (-max (x/t) (-1)) (-1)
+    (∀ e, ∀ ω ∈ S, contribution ω e ≠ 0 →
+      |(signedCount ω : ℝ) - outside e ω| ≤ radiusCost) →
+    ∑ ω ∈ S, |(signedCount ω : ℝ)| ≤ S.card * t +
+      (∑ e, |∑ ω ∈ S, contribution ω e * test (outside e ω)|) +
+        radiusCost / t * ∑ e, ∑ ω ∈ S, |contribution ω e|
+
+theorem absolute : bound := PivotalRings.absolute_grid
+
+end Cancellation
+
 end
 end Percolation
 
@@ -271,6 +295,10 @@ run_cmd do
       ``Percolation.Direction.twoCounts,
       ``ArrowDual.half,
       ``ArrowDual.moment_duality,
+      ``Percolation.Cancellation.absolute,
+      ``PivotalRings.signed_orders,
+      ``PivotalRings.clip_bound,
+      ``PivotalRings.exterior,
       ``RankMix.poincare,
       ``RankMix.thin,
       ``RankMix.error_bound,

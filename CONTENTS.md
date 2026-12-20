@@ -15,6 +15,7 @@ The numbers are stable identifiers. [Verification instructions](README.md#verifi
 | 18 | Fixing the verticals can drive the conditional horizontal mean to negative infinity | [Written proof](Proofs/Percolation/Strips.md) · [Exact bounds](Checks/Percolation/strips.py) |
 | 19 | A fixed number of complementary crossing comparisons recovers the signed mean up to vanishing error | [Written proof](Proofs/Percolation/Fixed.md) · [Lean bound](Proofs/Percolation/Contraction.lean) · [Exact tests](Checks/Percolation/quadrature.py) |
 | 20 | Directed rectangle duality and stability of the signed mean under moving a side | [Argument](Proofs/Percolation/Dual.md) · [Lean duality](Proofs/Percolation/Dual.lean) · [Exact tests](Checks/Percolation/dual.py) |
+| 21 | A power bound on the absolute imbalance relative to the unsigned pivotal count | [Written argument](Proofs/Percolation/Rings.md) · [Lean inequalities](Proofs/Percolation/Rings.lean) · [Checks](Checks/Percolation/rings.py) |
 
 The extremal bounds, counting identities and conditional reduction are formalized. Attainment has a written proof. Growth of the conditional mean remains open.
 

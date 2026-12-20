@@ -69,6 +69,10 @@ $$
 
 The signed response idea also appears in [the project's discussion](https://lefttosolve.com/api/desk/board?problem=mo-109537) in a December 7 note by @alecdibble. That note varies orientation probabilities. Here the perturbation adds one-way arcs to an undirected sample.
 
+## Cancellation within crossings
+
+[Result 21](Rings.md) gives a written argument that the mean absolute signed count is smaller than the mean unsigned count by a power of the side length. It uses two possible ways to connect alternating arms through a ring. The finite inequalities are checked in Lean. The power bound is an upper estimate, leaving the direction of the residual bias open.
+
 ## What remains
 
 [Result 20](Dual.md) proves an exact duality in Lean. A written argument shows that adding one column changes the signed mean by a quantity tending to zero. This lets us move the square problem to a rectangle with crossing probability exactly one half. The required advantage above one half remains open.
