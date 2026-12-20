@@ -69,6 +69,10 @@ $$
 
 The signed response idea also appears in [the project's discussion](https://lefttosolve.com/api/desk/board?problem=mo-109537) in a December 7 note by @alecdibble. That note varies orientation probabilities. Here the perturbation adds one-way arcs to an undirected sample.
 
+## Fluctuations
+
+[Result 23](Spread.md) gives a growing lower bound on the expected absolute signed count. It also gives a fixed positive probability of deviation from every deterministic center on the scale of the square root of the expected number of pivotals. The proof uses local parallel routes and standard percolation estimates. Lean checks the finite probability inequalities.
+
 ## Cancellation within crossings
 
 [Result 21](Rings.md) gives a written argument that the mean absolute signed count is smaller than the mean unsigned count by a power of the side length. It uses two possible ways to connect alternating arms through a ring. The finite inequalities are checked in Lean. The power bound is an upper estimate, leaving the direction of the residual bias open.

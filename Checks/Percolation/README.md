@@ -18,6 +18,7 @@ python3 quadrature.py --full
 python3 dual.py --full
 python3 rings.py
 python3 branches.py
+python3 spread.py
 python3 transfer.py 8
 python3 repeat.py
 python3 repeat.py --repeat
@@ -25,6 +26,7 @@ python3 repeat.py --repeat
 
 - **extrema.py** builds and checks both extremal examples by actual edge deletion for widths 2–18 and heights 1–18. Run `python3 draw.py` to regenerate the figure.
 - [**Sparse pinning experiments**](Pinning.md) report 14 paired estimates up to 1024 × 512 and an exact check of the correlated counterexample.
+- **spread.py** checks [fluctuations of the signed count](../../Proofs/Percolation/Spread.md) by deleting bonds in 252 configurations and counting outcomes in 8,384 shifted walks.
 - **branches.py** checks the [highest-path construction](../../Proofs/Percolation/Branches.md) on 45 square layouts and 123,008 lower configurations.
 - **rings.py** checks [signed cancellation](../../Proofs/Percolation/Rings.md) on a four-port annulus and computes absolute imbalances by deletion on seven rectangles.
 - **dual.py** tests [directed rectangle duality](../../Proofs/Percolation/Dual.md) with a path search, a rank transfer and an undirected pivotal count. The full run checks 64 rectangles.

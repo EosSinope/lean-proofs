@@ -277,6 +277,22 @@ theorem absolute : bound := PivotalRings.absolute_grid
 
 end Cancellation
 
+namespace Fluctuation
+
+theorem uniform (n : ℕ) (hn : 0 < n) (shift : ℝ) :
+    1/12 ≤ PivotalSpread.walk n (fun z => if (n:ℝ) ≤ 2*z^2 then 1 else 0) shift :=
+  PivotalSpread.spread n hn shift
+
+theorem mixed {α : Type*} (I : Finset α) (p offset : α → ℝ)
+    (steps : α → ℕ) {B M : ℝ} (pos : 0 < B) (prob : ∀ i ∈ I, 0 ≤ p i)
+    (unit : ∑ i ∈ I, p i = 1) (mean : B ≤ ∑ i ∈ I, p i * steps i)
+    (second : ∑ i ∈ I, p i * (steps i : ℝ)^2 ≤ M) :
+    B^2 ≤ 48*M * ∑ i ∈ I, p i * PivotalSpread.walk (steps i)
+      (fun z => if (steps i : ℝ) ≤ 2*z^2 ∧ B ≤ 2*steps i then 1 else 0) (offset i) :=
+  PivotalSpread.mixture I p offset steps pos prob unit mean second
+
+end Fluctuation
+
 end
 end Percolation
 
@@ -299,6 +315,10 @@ run_cmd do
       ``PivotalRings.signed_orders,
       ``PivotalRings.clip_bound,
       ``PivotalRings.exterior,
+      ``Percolation.Fluctuation.uniform,
+      ``Percolation.Fluctuation.mixed,
+      ``PivotalSpread.second,
+      ``PivotalSpread.fourth,
       ``RankMix.poincare,
       ``RankMix.thin,
       ``RankMix.error_bound,
