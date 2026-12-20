@@ -75,6 +75,8 @@ The signed response idea also appears in [the project's discussion](https://left
 
 ## What remains
 
+[Result 22](Branches.md) rules out a nonnegative estimate uniform in the highest crossing. Small three-cell branches can force a linearly negative mean even when all bonds below that path remain independent and fair.
+
 [Result 20](Dual.md) proves an exact duality in Lean. A written argument shows that adding one column changes the signed mean by a quantity tending to zero. This lets us move the square problem to a rectangle with crossing probability exactly one half. The required advantage above one half remains open.
 
 [Result 19](Fixed.md) recovers the signed mean to vanishing error from a fixed number of paired crossing comparisons. The proof uses a short exploration and positive weights. The finite estimate is verified in Lean. Growth would follow from a large enough advantage at one pair and bounded losses at the remaining pairs.
