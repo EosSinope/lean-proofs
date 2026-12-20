@@ -71,6 +71,8 @@ The signed response idea also appears in [the project's discussion](https://left
 
 ## Fluctuations
 
+[Result 26](Source.md) shows that the conditional signed mean on the next cut can increase by an unbounded factor when just one row is connected to the source. It also gives an exact example on a square of side ten.
+
 [Results 24 and 25](Bias.md) prove a directional bias on the second cut in every rectangle of width at least two, and on every cut at all widths for strips with up to ten rows of vertices. For those strips the fully wired source minimizes the conditional mean on the next cut. The bounds for strips use a finite integer calculation and a geometric tail estimate.
 
 [Result 23](Spread.md) gives a growing lower bound on the expected absolute signed count. It also gives a fixed positive probability of deviation from every deterministic center on the scale of the square root of the expected number of pivotals. The proof uses local parallel routes and standard percolation estimates. Lean checks the finite probability inequalities.

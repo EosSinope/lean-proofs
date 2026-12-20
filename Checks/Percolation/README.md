@@ -21,6 +21,7 @@ python3 branches.py
 python3 spread.py
 python3 bias.py 10
 python3 bias_audit.py
+python3 source_merge.py
 python3 transfer.py 8
 python3 repeat.py
 python3 repeat.py --repeat
@@ -28,6 +29,7 @@ python3 repeat.py --repeat
 
 - **extrema.py** builds and checks both extremal examples by actual edge deletion for widths 2–18 and heights 1–18. Run `python3 draw.py` to regenerate the figure.
 - [**Sparse pinning experiments**](Pinning.md) report 14 paired estimates up to 1024 × 512 and an exact check of the correlated counterexample.
+- **source_merge.py** compares primal and dual counts for [the extra source example](../../Proofs/Percolation/Source.md).
 - **bias.py** certifies the strict minimum over live partitions for every remaining length, with up to ten rows. The last two sizes account for most of the runtime. Run without Python optimization since the inequalities use assertions. See [the tail proof](../../Proofs/Percolation/Bias.md).
 - **bias_audit.py** checks small wirings by deletion, then compares the sum over cuts with the full transfer.
 - **spread.py** checks [fluctuations of the signed count](../../Proofs/Percolation/Spread.md) by deleting bonds in 252 configurations and counting outcomes in 8,384 shifted walks.
