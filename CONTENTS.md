@@ -18,6 +18,8 @@ The numbers are stable identifiers. [Verification instructions](README.md#verifi
 | 21 | A power bound on the absolute imbalance relative to the unsigned pivotal count | [Written argument](Proofs/Percolation/Rings.md) · [Lean inequalities](Proofs/Percolation/Rings.lean) · [Checks](Checks/Percolation/rings.py) |
 | 22 | A highest crossing can have a linearly negative conditional signed mean | [Written proof](Proofs/Percolation/Branches.md) · [Deletion and dual checks](Checks/Percolation/branches.py) |
 | 23 | A growing lower bound on the fluctuations of the signed count around every center | [Written proof](Proofs/Percolation/Spread.md) · [Lean inequalities](Proofs/Percolation/Spread.lean) · [Checks](Checks/Percolation/spread.py) |
+| 24 | On the second cut in any width of at least two, eastward pivotal occurrences dominate westward ones by at least three to one in expectation | [Proof](Proofs/Percolation/Bias.md#24-a-boundary-inequality-in-all-sizes) · [Lean arithmetic](Proofs/Percolation/Bias.lean) · [Checks](Checks/Percolation/bias_audit.py) |
+| 25 | Strict positive bias on every cut at every width for strips with up to ten rows | [Proof](Proofs/Percolation/Bias.md#25-every-cut-of-a-strip-of-up-to-ten-rows) · [Lean tail estimate](Proofs/Percolation/Bias.lean) · [Certificate](Checks/Percolation/bias.py) |
 
 The extremal bounds, counting identities and conditional reduction are formalized. Attainment has a written proof. Growth of the conditional mean remains open.
 

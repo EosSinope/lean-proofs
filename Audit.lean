@@ -293,6 +293,38 @@ theorem mixed {α : Type*} (I : Finset α) (p offset : α → ℝ)
 
 end Fluctuation
 
+namespace StripBias
+
+theorem uniform {α : Type*} [Fintype α] (x : α)
+    (P : ℕ → α → α → ℝ) (f a b : ℕ → α → ℝ) (z : ℕ → ℝ)
+    {r e B D : ℝ} (r1 : r ≤ 1) (pe : 0 ≤ e)
+    (pd : 0 ≤ D) (budget : e*B ≤ r*D)
+    (unit : ∀ t i, ∑ k, P t i k = 1) (nn : ∀ t i k, 0 ≤ P t i k)
+    (minor : ∀ t i, r ≤ P t i x)
+    (next : ∀ t i, f (t+1) i = ∑ k, P t i k * f t k)
+    (range0 : ∀ i j, f 0 i - f 0 j ≤ B)
+    (ma : ∀ t, ∑ k, a t k = 1) (mb : ∀ t, ∑ k, b t k = 1)
+    (na : ∀ t k, 0 ≤ a t k) (density : ∀ t k, (1-e)*a t k ≤ b t k)
+    (left : ∀ t, z t = ∑ k, a t k * f t k)
+    (right : ∀ t, z (t+1) = ∑ k, b t k * f t k) (n : ℕ) :
+    |z n - z 0| ≤ D :=
+  CutBias.tail x P f a b z r e B D r1 pe pd budget unit nn minor next range0
+    ma mb na density left right n
+
+theorem order {a b c d A B C D m t : ℝ} (m0 : 0 ≤ m) (t0 : 0 ≤ t)
+    (pd : |d| ≤ 1) (pb : |b| ≤ 1) (pa : |A| ≤ m) (pc : |C| ≤ m)
+    (ea : |a-A| ≤ m*t) (ec : |c-C| ≤ m*t)
+    (eb : |b-B| ≤ t) (ed : |d-D| ≤ t)
+    (gap : 4*m*t < a*d-c*b) : C*B < A*D :=
+  CutBias.determinant m0 t0 pd pb pa pc ea ec eb ed gap
+
+theorem second (t d : ℕ) :
+    ((t:ℤ)+d) * (2^t - 1) + d * (2^t - 1) ≤ t * ((2:ℤ)^(t+d) - 1) ∧
+    3 * ((d:ℤ) * (2^t - 1)) ≤ t * ((2:ℤ)^(t+d) - 1) :=
+  CutBias.boundary t d
+
+end StripBias
+
 end
 end Percolation
 
@@ -319,6 +351,10 @@ run_cmd do
       ``Percolation.Fluctuation.mixed,
       ``PivotalSpread.second,
       ``PivotalSpread.fourth,
+      ``Percolation.StripBias.uniform,
+      ``Percolation.StripBias.order,
+      ``CutBias.compare,
+      ``Percolation.StripBias.second,
       ``RankMix.poincare,
       ``RankMix.thin,
       ``RankMix.error_bound,

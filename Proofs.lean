@@ -12,6 +12,7 @@ import Proofs.Percolation.Contraction
 import Proofs.Percolation.Dual
 import Proofs.Percolation.Rings
 import Proofs.Percolation.Spread
+import Proofs.Percolation.Bias
 import Proofs.Percolation.Response
 import Proofs.Ququarts.Rigidity
 import Proofs.TriangleFree.Counterexample
